@@ -378,12 +378,17 @@ class Updater {
 	 * Move & activate the plugin, echo the update message
 	 *
 	 * @since 1.0
-	 * @param boolean $true       always true
-	 * @param mixed   $hook_extra not used
-	 * @param array   $result     the result of the move
-	 * @return array $result the result of the move
+	 * @param bool|WP_Error $response   true, or an error from an earlier callback
+	 * @param array         $hook_extra which plugin or theme is being installed or updated
+	 * @param array         $result     the result of the move
+	 * @return bool|WP_Error|array $response for anything but this plugin's own update, otherwise the result of the move
 	 */
-	public function upgrader_post_install( $true, $hook_extra, $result ) {
+	public function upgrader_post_install( $response, $hook_extra, $result ) {
+
+		// Only act on this plugin's own update.
+		if ( is_wp_error( $response ) || ( $hook_extra['plugin'] ?? '' ) !== $this->config['plugin_basename'] ) {
+			return $response;
+		}
 
 		global $wp_filesystem;
 
@@ -391,7 +396,7 @@ class Updater {
 		$proper_destination = WP_PLUGIN_DIR.'/'.$this->config['proper_folder_name'];
 		$wp_filesystem->move( $result['destination'], $proper_destination );
 		$result['destination'] = $proper_destination;
-		$activate = activate_plugin( WP_PLUGIN_DIR.'/'.$this->config['slug'] );
+		$activate = activate_plugin( $this->config['plugin_basename'] );
 
 		// Output the update message
 		$fail  = __( 'The plugin has been updated, but could not be reactivated. Please reactivate it manually.', 'elementor-pro' );
