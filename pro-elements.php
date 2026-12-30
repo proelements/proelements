@@ -7,7 +7,7 @@
  * Author: PROElements.org
  * Author URI: https://proelements.org/
  * Requires PHP: 7.4
- * Requires at least: 6.8
+ * Requires at least: 7.1
  * Requires Plugins: elementor
  * Elementor tested up to: 4.4.0
  * Text Domain: pro-elements
