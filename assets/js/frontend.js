@@ -1,4 +1,4 @@
-/*! pro-elements - v4.4.0 - 24-11-2026 */
+/*! elementor-pro - v4.4.0 - 29-12-2026 */
 (function() {
 	//#region \0rolldown/runtime.js
 	var __defProp$1 = Object.defineProperty;

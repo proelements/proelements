@@ -361,11 +361,37 @@ class Module extends Module_Base {
 	 * @return void
 	 */
 	public function get_all_fragments( $id, &$all_fragments ) {
-		$fragments_in_document = $this->get_fragments_in_document( $id );
+		$post_id = $this->parse_document_id( $id );
+
+		if ( ! $post_id || ! $this->current_user_can_view_document( $post_id ) ) {
+			return;
+		}
+
+		$fragments_in_document = $this->get_fragments_in_document( $post_id );
 
 		if ( $fragments_in_document ) {
 			$all_fragments += $fragments_in_document;
 		}
+	}
+
+	private function parse_document_id( $id ): int {
+		if ( is_int( $id ) ) {
+			return max( 0, $id );
+		}
+
+		if ( ! is_string( $id ) || ! ctype_digit( $id ) ) {
+			return 0;
+		}
+
+		return (int) $id;
+	}
+
+	private function current_user_can_view_document( int $post_id ): bool {
+		if ( ! is_post_publicly_viewable( $post_id ) && ! current_user_can( 'read_post', $post_id ) ) {
+			return false;
+		}
+
+		return ! post_password_required( $post_id ) || current_user_can( 'edit_post', $post_id );
 	}
 
 	/**

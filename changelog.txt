@@ -1,5 +1,18 @@
 # PRO Elements - by PROElements.org
 
+#### 4.4.5 - 2026-12-29
+
+* Fix: Popups built exclusively with Atomic elements may not appear on pages without classic Elementor widgets
+
+#### 4.4.4 - 2026-12-21
+
+* Fix: Improved code security enforcement in Menu Cart handling
+
+#### 4.4.3 - 2026-12-08
+
+* Fix: Popup and Off-Canvas links may not work on pages built entirely with Atomic elements ([#38385](https://github.com/elementor/elementor/issues/38385))
+* Fix: Moving fields in Atomic Forms may change their IDs and break the connection to their labels
+
 #### 4.4.2 - 2026-11-24
 
 * Fix: Radio and Checkbox fields in Atomic Forms may submit incorrect values when containing spaces ([#37853](https://github.com/elementor/elementor/issues/37853))

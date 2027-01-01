@@ -1,4 +1,4 @@
-/*! pro-elements - v4.4.0 - 24-11-2026 */
+/*! elementor-pro - v4.4.0 - 29-12-2026 */
 (function() {
 	//#region \0rolldown/runtime.js
 	var __defProp = Object.defineProperty;
@@ -106,6 +106,7 @@
 			return "regenerate-cssid--document/elements/create";
 		}
 		apply(args, result) {
+			if ($e.commands.currentTrace.includes("document/elements/move")) return;
 			(Array.isArray(result) ? result : [result]).filter(Boolean).forEach((container) => regenerateCssIds(container, {
 				recursive: false,
 				keepHoneypotIds: true
