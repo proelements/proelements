@@ -3,7 +3,7 @@
  * Plugin Name: PRO Elements
  * Description: Adds professional features for sites using the Elementor page builder.
  * Plugin URI: https://proelements.org/
- * Version: 4.4.2
+ * Version: 4.4.5
  * Author: PROElements.org
  * Author URI: https://proelements.org/
  * Requires PHP: 7.4
